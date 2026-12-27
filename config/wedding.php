@@ -1,12 +1,12 @@
 <?php
 
 return [
-    'couple' => env('WEDDING_COUPLE', 'Alana & Lucas'),
-    'date' => env('WEDDING_DATE', '2027-03-26 12:30'),
+    'couple' => env('WEDDING_COUPLE', 'Ana & Lucas'),
+    'date' => env('WEDDING_DATE', '2028-10-26 12:30'),
     'city' => env('WEDDING_CITY', 'Mogi das Cruzes, SP'),
     'venue' => [
-        'place' => env('WEDDING_VENUE_PLACE', 'Condomínio Canto dos Pássaros'),
-        'address' => env('WEDDING_VENUE_ADDRESS', 'Estr. do Kiri, 2A - Taiaçupeba, Mogi das Cruzes - SP, 08765-000'),
+        'place' => env('WEDDING_VENUE_PLACE', 'Condomínio'),
+        'address' => env('WEDDING_VENUE_ADDRESS', 'Mogi das Cruzes - SP'),
     ],
     'schedule' => [
         ['time' => '12h30', 'label' => 'Chegada'],
