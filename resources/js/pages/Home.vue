@@ -66,8 +66,8 @@ const [firstName, secondName] = wedding.couple.split('&').map((name) => name.tri
             <div class="grid gap-6 border-b border-bark pb-3 md:grid-cols-12">
                 <h2 class="font-serif text-4xl md:col-span-5">Presentes</h2>
                 <p class="max-w-md text-bark-soft md:col-span-7 md:justify-self-end md:text-right">
-                    Ter vocês lá já é o melhor presente. Se quiser fazer um mimo, a gente juntou aqui alguns sonhos para
-                    a lua de mel.
+                    Sério, ter vocês lá já é o presente. Mas se fizer questão, escolha uma das coisinhas abaixo e
+                    contribua com o valor que quiser.
                 </p>
             </div>
 
