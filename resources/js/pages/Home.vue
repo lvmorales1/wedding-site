@@ -1,14 +1,11 @@
 <script setup>
-import { Head, usePage } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
+import GoalProgress from '../components/GoalProgress.vue';
 import SiteLayout from '../layouts/SiteLayout.vue';
 
 defineProps({
     goals: Array,
 });
-
-const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-const formatCents = (cents) => money.format(cents / 100);
-const progress = (goal) => Math.min(100, (goal.raised_cents / goal.target_cents) * 100);
 
 const wedding = usePage().props.wedding;
 const date = new Date(wedding.date.replace(' ', 'T'));
@@ -78,17 +75,15 @@ const [firstName, secondName] = wedding.couple.split('&').map((name) => name.tri
                         <p v-if="goal.description" class="mt-2 text-bark-soft">{{ goal.description }}</p>
                     </div>
 
-                    <div class="self-end md:col-span-7">
-                        <div class="flex items-baseline justify-between gap-4 text-sm">
-                            <span>
-                                <strong class="font-serif text-2xl font-medium text-olive">{{ formatCents(goal.raised_cents) }}</strong>
-                                <span class="text-bark-soft"> de {{ formatCents(goal.target_cents) }}</span>
-                            </span>
-                            <span v-if="goal.raised_cents >= goal.target_cents" class="eyebrow text-olive">Conseguimos!</span>
-                        </div>
-                        <div class="mt-3 h-[3px] bg-line">
-                            <div class="h-full bg-olive" :style="{ width: `${progress(goal)}%` }" />
-                        </div>
+                    <div class="self-end md:col-span-5">
+                        <GoalProgress :goal="goal" />
+                    </div>
+
+                    <div class="self-end md:col-span-2 md:text-right">
+                        <Link
+                            :href="`/presentes/${goal.id}`"
+                            class="eyebrow inline-block border-b border-bark pb-1 hover:border-olive hover:text-olive"
+                        >Presentear</Link>
                     </div>
                 </li>
             </ul>

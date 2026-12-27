@@ -28,6 +28,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'pix' => [
+        'key' => env('PIX_KEY'),
+        'name' => env('PIX_NAME'),
+        'city' => env('PIX_CITY', 'MOGI DAS CRUZES'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
