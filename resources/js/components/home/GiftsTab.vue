@@ -14,7 +14,7 @@ defineProps({
             <div class="grid gap-6 border-b border-paper pb-3 md:grid-cols-12">
                 <h2 class="font-serif text-4xl md:col-span-5">Presentes</h2>
                 <p class="max-w-md text-paper/80 md:col-span-7 md:justify-self-end md:text-right">
-                    Sério, ter vocês lá já é o presente. Mas se fizer questão, escolha uma das coisinhas abaixo e
+                    Ter vocês lá já é o presente. Mas se fizer questão, escolha uma das coisinhas abaixo e
                     contribua com o valor que quiser, no Pix ou no cartão.
                 </p>
             </div>

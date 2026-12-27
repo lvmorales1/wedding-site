@@ -15,7 +15,7 @@ const wear = [
 const avoid = [
     'Traje de gala, vestido longo de festa, smoking',
     'Terno completo com gravata (pode deixar a gravata em casa)',
-    'Branco',
+    'Branco ou off-white, pois essa cor já foi reservada para a noiva',
 ];
 </script>
 
