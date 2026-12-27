@@ -44,4 +44,15 @@ class HomeTest extends TestCase
             ->missing('goals')
         );
     }
+
+    public function test_pages_carry_a_link_preview_for_whatsapp(): void
+    {
+        config(['wedding.couple' => 'Alana & Lucas', 'wedding.date' => '2027-03-26 12:30', 'wedding.city' => 'Mogi das Cruzes, SP']);
+
+        $this->get('/presentes')
+            ->assertOk()
+            ->assertSee('<meta property="og:title" content="Alana &amp; Lucas · 26 de março de 2027">', false)
+            ->assertSee('<meta property="og:image" content="'.asset('og.jpg').'">', false)
+            ->assertSee('<meta property="og:url" content="'.url('/presentes').'">', false);
+    }
 }
