@@ -2,9 +2,13 @@
 
 use App\Http\Controllers\GiftController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MercadoPagoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/presentes/{goal}', [GiftController::class, 'show'])->name('gifts.show');
 Route::post('/presentes/{goal}/pix', [GiftController::class, 'storePix'])->middleware('throttle:10,1')->name('gifts.pix');
 Route::get('/contribuicoes/{donation}/pix', [GiftController::class, 'pix'])->middleware('signed')->name('donations.pix');
+Route::post('/presentes/{goal}/cartao', [MercadoPagoController::class, 'checkout'])->middleware('throttle:10,1')->name('mercadopago.checkout');
+Route::get('/presentes/cartao/retorno', [MercadoPagoController::class, 'return'])->name('mercadopago.return');
+Route::post('/webhooks/mercado-pago', [MercadoPagoController::class, 'webhook'])->name('mercadopago.webhook');

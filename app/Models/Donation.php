@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
-#[Fillable(['goal_id', 'donor_name', 'message', 'amount_cents', 'paid_at'])]
+#[Fillable(['goal_id', 'donor_name', 'message', 'amount_cents', 'payment_method', 'external_id', 'paid_at'])]
 class Donation extends Model
 {
     /** @use HasFactory<DonationFactory> */

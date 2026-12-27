@@ -28,7 +28,7 @@ const typeCustomAmount = () => {
     form.amount_cents = Math.round(Number(cleaned) * 100);
 };
 
-const submit = () => form.post(`/presentes/${props.goal.id}/pix`);
+const submit = (method) => form.post(`/presentes/${props.goal.id}/${method}`);
 </script>
 
 <template>
@@ -43,7 +43,7 @@ const submit = () => form.post(`/presentes/${props.goal.id}/pix`);
                 <GoalProgress :goal="goal" class="mt-10" />
             </div>
 
-            <form class="md:col-span-6 md:col-start-7" @submit.prevent="submit">
+            <form class="md:col-span-6 md:col-start-7" @submit.prevent="submit('pix')">
                 <fieldset>
                     <legend class="eyebrow text-olive">Quanto você quer dar</legend>
                     <div class="mt-4 flex flex-wrap gap-3">
@@ -92,13 +92,25 @@ const submit = () => form.post(`/presentes/${props.goal.id}/pix`);
                     />
                 </label>
 
-                <button
-                    type="submit"
-                    :disabled="form.processing || form.amount_cents < 100"
-                    class="mt-12 w-full bg-olive px-6 py-4 text-paper transition-colors hover:bg-bark disabled:opacity-50 md:w-auto"
-                >
-                    <span class="eyebrow">Gerar Pix de {{ formatCents(form.amount_cents || 0) }}</span>
-                </button>
+                <div class="mt-12 flex flex-col gap-3 sm:flex-row">
+                    <button
+                        type="submit"
+                        :disabled="form.processing || form.amount_cents < 100"
+                        class="bg-olive px-6 py-4 text-paper transition-colors hover:bg-bark disabled:opacity-50"
+                    >
+                        <span class="eyebrow">Pix de {{ formatCents(form.amount_cents || 0) }}</span>
+                    </button>
+                    <button
+                        type="button"
+                        :disabled="form.processing || form.amount_cents < 100"
+                        class="border border-bark px-6 py-4 transition-colors hover:bg-bark hover:text-paper disabled:opacity-50"
+                        @click="submit('cartao')"
+                    >
+                        <span class="eyebrow">Cartão de crédito</span>
+                    </button>
+                </div>
+                <p v-if="form.errors.payment" class="mt-4 text-sm text-clay">{{ form.errors.payment }}</p>
+                <p class="mt-4 text-sm text-bark-soft">O pagamento com cartão é feito no site do Mercado Pago.</p>
             </form>
         </section>
     </SiteLayout>

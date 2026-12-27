@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreGiftRequest;
 use App\Models\Donation;
 use App\Models\Goal;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -27,15 +27,9 @@ class GiftController extends Controller
         ]);
     }
 
-    public function storePix(Request $request, Goal $goal): RedirectResponse
+    public function storePix(StoreGiftRequest $request, Goal $goal): RedirectResponse
     {
-        $validated = $request->validate([
-            'donor_name' => ['required', 'string', 'max:120'],
-            'message' => ['nullable', 'string', 'max:1000'],
-            'amount_cents' => ['required', 'integer', 'min:100', 'max:5000000'],
-        ]);
-
-        $donation = $goal->donations()->create($validated);
+        $donation = $goal->donations()->create($request->validated());
 
         return redirect()->to(URL::signedRoute('donations.pix', $donation));
     }
