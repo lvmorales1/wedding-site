@@ -7,9 +7,10 @@ const wedding = usePage().props.wedding;
 <template>
     <div class="min-h-screen">
         <header class="mx-auto flex max-w-6xl items-baseline justify-between px-6 pt-8 md:px-10">
-            <Link href="/" class="font-serif text-2xl italic">{{ wedding.couple }}</Link>
+            <Link href="/" class="font-serif text-2xl whitespace-nowrap italic">{{ wedding.couple }}</Link>
             <nav class="eyebrow flex gap-6 text-bark-soft">
-                <Link href="/" class="hover:text-olive">O casamento</Link>
+                <Link href="/" class="hidden hover:text-olive sm:inline">O casamento</Link>
+                <a href="/#presentes" class="hover:text-olive">Presentes</a>
             </nav>
         </header>
 

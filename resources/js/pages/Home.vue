@@ -1,6 +1,14 @@
 <script setup>
 import { Head, usePage } from '@inertiajs/vue3';
-import SiteLayout from '../Layouts/SiteLayout.vue';
+import SiteLayout from '../layouts/SiteLayout.vue';
+
+defineProps({
+    goals: Array,
+});
+
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const formatCents = (cents) => money.format(cents / 100);
+const progress = (goal) => Math.min(100, (goal.raised_cents / goal.target_cents) * 100);
 
 const wedding = usePage().props.wedding;
 const date = new Date(wedding.date.replace(' ', 'T'));
@@ -52,6 +60,38 @@ const [firstName, secondName] = wedding.couple.split('&').map((name) => name.tri
                     <dd class="font-serif text-3xl md:col-span-10">{{ item.label }}</dd>
                 </div>
             </dl>
+        </section>
+
+        <section id="presentes" class="mx-auto mt-32 max-w-6xl px-6 md:px-10">
+            <div class="grid gap-6 border-b border-bark pb-3 md:grid-cols-12">
+                <h2 class="font-serif text-4xl md:col-span-5">Presentes</h2>
+                <p class="max-w-md text-bark-soft md:col-span-7 md:justify-self-end md:text-right">
+                    Ter vocês lá já é o melhor presente. Se quiser fazer um mimo, a gente juntou aqui alguns sonhos para
+                    a lua de mel.
+                </p>
+            </div>
+
+            <ul class="divide-y divide-line">
+                <li v-for="goal in goals" :key="goal.id" class="grid gap-4 py-10 md:grid-cols-12 md:gap-8">
+                    <div class="md:col-span-5">
+                        <h3 class="font-serif text-3xl">{{ goal.title }}</h3>
+                        <p v-if="goal.description" class="mt-2 text-bark-soft">{{ goal.description }}</p>
+                    </div>
+
+                    <div class="self-end md:col-span-7">
+                        <div class="flex items-baseline justify-between gap-4 text-sm">
+                            <span>
+                                <strong class="font-serif text-2xl font-medium text-olive">{{ formatCents(goal.raised_cents) }}</strong>
+                                <span class="text-bark-soft"> de {{ formatCents(goal.target_cents) }}</span>
+                            </span>
+                            <span v-if="goal.raised_cents >= goal.target_cents" class="eyebrow text-olive">Conseguimos!</span>
+                        </div>
+                        <div class="mt-3 h-[3px] bg-line">
+                            <div class="h-full bg-olive" :style="{ width: `${progress(goal)}%` }" />
+                        </div>
+                    </div>
+                </li>
+            </ul>
         </section>
     </SiteLayout>
 </template>

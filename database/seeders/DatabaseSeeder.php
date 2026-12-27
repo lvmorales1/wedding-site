@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Goal;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +15,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $goals = [
+            ['title' => 'Passagens da lua de mel', 'description' => 'Para a gente conseguir chegar lá.', 'target_cents' => 600000],
+            ['title' => 'Pousada', 'description' => 'Algumas noites com vista e café da manhã sem pressa.', 'target_cents' => 300000],
+            ['title' => 'Um jantar especial', 'description' => 'Aquele restaurante que a gente sempre adia.', 'target_cents' => 80000],
+            ['title' => 'Passeio de barco', 'description' => 'Uma tarde inteira na água.', 'target_cents' => 60000],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($goals as $position => $goal) {
+            Goal::create([...$goal, 'position' => $position]);
+        }
     }
 }
