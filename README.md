@@ -1,58 +1,92 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Site de casamento
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Site de casamento em Laravel e Vue: informações da festa, dress code e uma lista de presentes. Na lista, cada presente é uma meta, e os convidados contribuem com o valor que quiserem, por Pix ou cartão de crédito.
 
-## About Laravel
+## O que tem
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **O casamento:** programação, cardápio com horários e mapa do local.
+- **Presentes:** metas com barra de progresso. Cada contribuição pode ser paga de duas formas:
+  - **Pix:** QR Code e copia e cola gerados no próprio site, sem intermediário. O dinheiro cai direto na sua chave.
+  - **Cartão:** pelo Checkout Pro do Mercado Pago. O pagamento é confirmado sozinho pelo webhook.
+- **Dress code:** paleta de cores, sugestões de roupa e avisos.
+- **Admin** (`/admin`):
+  - lista de contribuições, com a confirmação manual dos Pix recebidos;
+  - criar, editar e remover presentes.
+- **Prévia de link:** tags Open Graph para o link aparecer com imagem no WhatsApp.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Laravel 13 (PHP 8.3), Inertia v3, Vue 3, Tailwind v4, Vite e SQLite.
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Rodando localmente
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer setup
+php artisan db:seed
+composer dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+O `composer setup` instala as dependências, cria o `.env`, gera a chave e roda as migrations. O `db:seed` cria uma lista de presentes de exemplo.
 
-## Contributing
+## Configuração
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Tudo fica no `.env`. Veja o `.env.example`.
 
-## Code of Conduct
+| Variável | Para quê |
+| --- | --- |
+| `WEDDING_COUPLE` | Nomes do casal, como `Ana & Lucas` |
+| `WEDDING_DATE` | Data e hora da festa, no formato `2027-03-26 12:30` |
+| `WEDDING_CITY` | Cidade exibida no topo |
+| `WEDDING_VENUE_PLACE`, `WEDDING_VENUE_ADDRESS` | Nome e endereço do local. O endereço também é usado no mapa |
+| `PIX_KEY` | Sua chave Pix: CPF, e-mail, telefone ou aleatória |
+| `PIX_NAME`, `PIX_CITY` | Nome e cidade do recebedor, como estão no banco |
+| `MERCADOPAGO_ACCESS_TOKEN` | Access token de produção da sua aplicação no Mercado Pago |
+| `ADMIN_PASSWORD` | Senha da área `/admin` |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+O resto do conteúdo fica no código:
 
-## Security Vulnerabilities
+- **Programação e cardápio:** em `config/wedding.php`.
+- **Presentes iniciais:** em `database/seeders/DatabaseSeeder.php`. Depois do deploy, edite os presentes pelo admin.
+- **Cores:** são tokens em `resources/css/app.css`.
+- **Imagem da prévia de link:** `public/og.jpg`, em 1200×630.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Como os pagamentos funcionam
 
-## License
+**Pix**
+- O site monta um BR Code estático com o valor e um identificador `PRESENTE{id}`.
+- Pix estático não avisa ninguém quando é pago. Por isso, as contribuições aparecem como pendentes no admin até você conferir no extrato e clicar em confirmar.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Cartão**
+- O convidado é levado ao Checkout Pro do Mercado Pago.
+- A confirmação vem pelo webhook `POST /webhooks/mercado-pago`. O site não confia no que chega na notificação: ele sempre consulta o pagamento na API do Mercado Pago antes de marcar como pago.
+- Fora de HTTPS, o Mercado Pago não aceita retorno automático nem webhook. Em desenvolvimento, confirme o pagamento manualmente.
+
+## Deploy
+
+Funciona em qualquer servidor com PHP-FPM. O original roda num Raspberry Pi com Caddy e Cloudflare Tunnel, sem nenhuma porta aberta.
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build
+php artisan migrate --force
+php artisan config:cache
+```
+
+- **`.env` de produção:** use `APP_ENV=production`, `APP_DEBUG=false` e `APP_URL` com `https://`.
+- **Webhook:** no painel do Mercado Pago, cadastre `https://seu-dominio/webhooks/mercado-pago` com o evento Pagamentos.
+- **Cloudflare:**
+  - Crie uma regra no WAF que libera `/webhooks/mercado-pago`.
+  - Desligue o Bot Fight Mode, senão as notificações do Mercado Pago são bloqueadas.
+- **IP real dos visitantes:** atrás do túnel, o site lê o IP do cabeçalho `CF-Connecting-IP`, para que os limites de requisição valham por visitante.
+- **Backup:** faça backup de `database/database.sqlite`. É lá que ficam as contribuições.
+- **Cache de configuração:** não rode `config:cache` na sua máquina. Com a configuração em cache, os testes passam a usar o banco de verdade e apagam os dados.
+
+## Testes
+
+```bash
+composer test
+```
+
+## Licença
+
+MIT
