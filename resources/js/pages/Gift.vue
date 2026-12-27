@@ -15,6 +15,7 @@ const customAmount = ref('');
 const form = useForm({
     donor_name: '',
     message: '',
+    show_on_wall: true,
     amount_cents: suggestions[0] ?? 5000,
 });
 
@@ -90,6 +91,11 @@ const submit = (method) => form.post(`/presentes/${props.goal.id}/${method}`);
                         maxlength="1000"
                         class="mt-2 block w-full resize-none border-b border-line bg-transparent py-2 text-lg outline-none focus:border-ink"
                     />
+                </label>
+
+                <label v-if="form.message.trim()" class="mt-4 flex items-center gap-3 text-sm text-ink-soft">
+                    <input v-model="form.show_on_wall" type="checkbox" class="size-4 accent-moss">
+                    Pode mostrar meu recado no mural do site
                 </label>
 
                 <div class="mt-12 flex flex-col gap-3 sm:flex-row">

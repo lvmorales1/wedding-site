@@ -8,6 +8,8 @@ import SiteLayout from '../layouts/SiteLayout.vue';
 const props = defineProps({
     tab: String,
     goals: Array,
+    wall: Array,
+    calendar: Object,
 });
 
 const tabs = [
@@ -65,8 +67,8 @@ const [firstName, secondName] = wedding.couple.split('&').map((name) => name.tri
         </div>
 
         <div :class="tab === 'gifts' ? 'pb-0' : 'py-20 md:py-24'">
-            <WeddingTab v-if="tab === 'wedding'" />
-            <GiftsTab v-else-if="tab === 'gifts'" :goals="goals" />
+            <WeddingTab v-if="tab === 'wedding'" :calendar="calendar" />
+            <GiftsTab v-else-if="tab === 'gifts'" :goals="goals" :wall="wall" />
             <DressCodeTab v-else />
         </div>
     </SiteLayout>

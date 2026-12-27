@@ -133,4 +133,15 @@ class AdminTest extends TestCase
         $this->assertTrue($goal->exists());
         $this->assertSame([$goal->id], Goal::pluck('id')->all());
     }
+
+    public function test_admin_can_hide_and_show_a_message_on_the_wall(): void
+    {
+        $donation = Donation::factory()->create(['message' => 'Oi', 'show_on_wall' => true]);
+
+        $this->post("/admin/contribuicoes/{$donation->id}/mural")->assertRedirect('/admin/entrar');
+        $this->assertTrue($donation->refresh()->show_on_wall);
+
+        $this->withSession(['is_admin' => true])->post("/admin/contribuicoes/{$donation->id}/mural");
+        $this->assertFalse($donation->refresh()->show_on_wall);
+    }
 }

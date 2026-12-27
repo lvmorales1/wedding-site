@@ -54,6 +54,7 @@ class AdminController extends Controller
                 'reference' => 'PRESENTE'.$donation->id,
                 'donor_name' => $donation->donor_name,
                 'message' => $donation->message,
+                'show_on_wall' => $donation->show_on_wall,
                 'amount_cents' => $donation->amount_cents,
                 'payment_method' => $donation->payment_method,
                 'goal_title' => $donation->goal->title,
@@ -68,6 +69,13 @@ class AdminController extends Controller
         abort_unless($donation->payment_method === 'pix', 403);
 
         $donation->update(['paid_at' => $donation->paid_at ? null : now()]);
+
+        return back();
+    }
+
+    public function toggleWall(Donation $donation): RedirectResponse
+    {
+        $donation->update(['show_on_wall' => ! $donation->show_on_wall]);
 
         return back();
     }

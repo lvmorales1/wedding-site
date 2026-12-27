@@ -3,6 +3,8 @@
 return [
     'couple' => env('WEDDING_COUPLE', 'Ana & Lucas'),
     'date' => env('WEDDING_DATE', '2028-10-26 12:30'),
+    'ends_at' => env('WEDDING_ENDS_AT', '2028-10-26 17:30'),
+    'timezone' => 'America/Sao_Paulo',
     'city' => env('WEDDING_CITY', 'Mogi das Cruzes, SP'),
     'venue' => [
         'place' => env('WEDDING_VENUE_PLACE', 'Condomínio'),

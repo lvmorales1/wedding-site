@@ -76,4 +76,18 @@ class GiftTest extends TestCase
             $donation->pixPayload(),
         );
     }
+
+    public function test_donor_can_allow_the_message_on_the_wall(): void
+    {
+        $goal = Goal::factory()->create();
+
+        $this->post("/presentes/{$goal->id}/pix", [
+            'donor_name' => 'Tia Cida',
+            'message' => 'Felicidades!',
+            'show_on_wall' => true,
+            'amount_cents' => 5000,
+        ]);
+
+        $this->assertTrue(Donation::sole()->show_on_wall);
+    }
 }

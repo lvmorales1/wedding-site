@@ -22,6 +22,8 @@ const toggle = (donation) => {
 
     router.post(`/admin/contribuicoes/${donation.id}/confirmar`, {}, { preserveScroll: true });
 };
+
+const toggleWall = (donation) => router.post(`/admin/contribuicoes/${donation.id}/mural`, {}, { preserveScroll: true });
 </script>
 
 <template>
@@ -61,6 +63,12 @@ const toggle = (donation) => {
                         <p v-if="donation.message" class="mt-3 border-l-2 border-line pl-3 font-serif text-lg italic">
                             “{{ donation.message }}”
                         </p>
+                        <button
+                            v-if="donation.message"
+                            type="button"
+                            class="mt-2 text-sm text-ink-soft underline underline-offset-4 hover:text-wine"
+                            @click="toggleWall(donation)"
+                        >{{ donation.show_on_wall ? 'No mural · ocultar' : 'Fora do mural · mostrar' }}</button>
                     </div>
                     <div class="text-sm text-ink-soft md:col-span-3">
                         <p class="eyebrow">{{ donation.payment_method === 'pix' ? 'Pix' : 'Cartão' }} · {{ donation.reference }}</p>

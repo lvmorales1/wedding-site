@@ -7,6 +7,7 @@ use App\Http\Controllers\MercadoPagoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'wedding'])->name('home');
+Route::get('/casamento.ics', [HomeController::class, 'calendar'])->name('calendar');
 Route::get('/presentes', [HomeController::class, 'gifts'])->name('gifts');
 Route::get('/dress-code', [HomeController::class, 'dressCode'])->name('dress-code');
 Route::get('/presentes/{goal}', [GiftController::class, 'show'])->name('gifts.show');
@@ -24,6 +25,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('admin')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('index');
         Route::post('/contribuicoes/{donation}/confirmar', [AdminController::class, 'confirm'])->name('donations.confirm');
+        Route::post('/contribuicoes/{donation}/mural', [AdminController::class, 'toggleWall'])->name('donations.wall');
         Route::get('/presentes', [AdminController::class, 'goals'])->name('goals.index');
         Route::post('/presentes', [AdminController::class, 'storeGoal'])->name('goals.store');
         Route::put('/presentes/{goal}', [AdminController::class, 'updateGoal'])->name('goals.update');

@@ -4,6 +4,7 @@ import GoalProgress from '../GoalProgress.vue';
 
 defineProps({
     goals: Array,
+    wall: Array,
 });
 </script>
 
@@ -37,6 +38,19 @@ defineProps({
                     </div>
                 </li>
             </ul>
+        </section>
+
+        <section v-if="wall.length" class="mx-auto max-w-6xl px-6 pb-24 md:px-10">
+            <h2 class="border-b border-paper pb-3 font-serif text-4xl">Mural de recados</h2>
+
+            <div class="gap-10 pt-10 sm:columns-2 lg:columns-3">
+                <figure v-for="note in wall" :key="note.id" class="mb-10 break-inside-avoid border-l border-paper/30 pl-5">
+                    <blockquote class="font-serif text-2xl leading-snug whitespace-pre-line italic">“{{ note.message }}”</blockquote>
+                    <figcaption class="mt-3 text-sm text-paper/70">
+                        <span class="font-bold text-paper">{{ note.donor_name }}</span> · {{ note.goal_title }}
+                    </figcaption>
+                </figure>
+            </div>
         </section>
     </div>
 </template>
