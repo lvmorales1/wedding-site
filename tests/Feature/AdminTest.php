@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Donation;
+use App\Models\Goal;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -76,5 +77,60 @@ class AdminTest extends TestCase
         $this->withSession(['is_admin' => true])
             ->post("/admin/contribuicoes/{$donation->id}/confirmar")
             ->assertForbidden();
+    }
+
+    public function test_goal_pages_require_login(): void
+    {
+        $goal = Goal::factory()->create();
+
+        $this->get('/admin/presentes')->assertRedirect('/admin/entrar');
+        $this->post('/admin/presentes', ['title' => 'X', 'target_cents' => 1000, 'position' => 0])->assertRedirect('/admin/entrar');
+        $this->put("/admin/presentes/{$goal->id}", ['title' => 'X', 'target_cents' => 1000, 'position' => 0])->assertRedirect('/admin/entrar');
+        $this->delete("/admin/presentes/{$goal->id}")->assertRedirect('/admin/entrar');
+
+        $this->assertSame(1, Goal::count());
+    }
+
+    public function test_admin_can_create_update_and_list_goals(): void
+    {
+        $this->withSession(['is_admin' => true]);
+
+        $this->post('/admin/presentes', ['title' => 'Pizza', 'description' => 'De domingo', 'target_cents' => 9000, 'position' => 2])
+            ->assertSessionHasNoErrors();
+        $goal = Goal::sole();
+
+        $this->put("/admin/presentes/{$goal->id}", ['title' => 'Pizza grande', 'description' => null, 'target_cents' => 12000, 'position' => 1])
+            ->assertSessionHasNoErrors();
+
+        $goal->refresh();
+        $this->assertSame('Pizza grande', $goal->title);
+        $this->assertSame(12000, $goal->target_cents);
+
+        $this->get('/admin/presentes')->assertInertia(fn (Assert $page) => $page
+            ->component('admin/Goals')
+            ->where('goals.0.title', 'Pizza grande')
+            ->where('goals.0.donations_count', 0)
+        );
+    }
+
+    public function test_goal_validation(): void
+    {
+        $this->withSession(['is_admin' => true])
+            ->post('/admin/presentes', ['title' => '', 'target_cents' => 50, 'position' => -1])
+            ->assertSessionHasErrors(['title', 'target_cents', 'position']);
+    }
+
+    public function test_goal_with_donations_cannot_be_deleted(): void
+    {
+        $goal = Goal::factory()->create();
+        Donation::factory()->for($goal)->create(['paid_at' => null]);
+        $empty = Goal::factory()->create();
+        $this->withSession(['is_admin' => true]);
+
+        $this->delete("/admin/presentes/{$goal->id}")->assertSessionHasErrors('goal');
+        $this->delete("/admin/presentes/{$empty->id}")->assertSessionHasNoErrors();
+
+        $this->assertTrue($goal->exists());
+        $this->assertSame([$goal->id], Goal::pluck('id')->all());
     }
 }

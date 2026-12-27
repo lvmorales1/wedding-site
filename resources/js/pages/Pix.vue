@@ -47,7 +47,7 @@ const copy = async () => {
                 <p class="mt-4 text-ink-soft">
                     Depois de pagar, pode fechar esta página. A gente confere e marca aqui no site.
                 </p>
-                <Link href="/#presentes" class="eyebrow mt-10 inline-block border-b border-ink pb-1 hover:border-moss hover:text-moss">
+                <Link href="/presentes" class="eyebrow mt-10 inline-block border-b border-ink pb-1 hover:border-moss hover:text-moss">
                     Voltar aos presentes
                 </Link>
             </div>

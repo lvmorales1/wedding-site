@@ -19,13 +19,29 @@ class HomeTest extends TestCase
         Donation::factory()->for($goal)->create(['amount_cents' => 5000]);
         Donation::factory()->for($goal)->create(['amount_cents' => 30000, 'paid_at' => null]);
 
-        $this->get('/')
+        $this->get('/presentes')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Home')
+                ->where('tab', 'gifts')
                 ->has('goals', 1)
                 ->where('goals.0.raised_cents', 25000)
                 ->where('goals.0.target_cents', 100000)
             );
+    }
+
+    public function test_wedding_and_dress_code_tabs_render_without_goals(): void
+    {
+        $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('Home')
+            ->where('tab', 'wedding')
+            ->missing('goals')
+        );
+
+        $this->get('/dress-code')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('Home')
+            ->where('tab', 'dress-code')
+            ->missing('goals')
+        );
     }
 }

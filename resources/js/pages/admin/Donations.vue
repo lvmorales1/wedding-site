@@ -1,6 +1,7 @@
 <script setup>
 import { Head, router } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import AdminNav from '../../components/admin/AdminNav.vue';
 import SiteLayout from '../../layouts/SiteLayout.vue';
 import { formatCents } from '../../money';
 
@@ -28,10 +29,7 @@ const toggle = (donation) => {
 
     <SiteLayout>
         <section class="mx-auto max-w-6xl px-6 pt-20 md:px-10 pb-32">
-            <div class="flex flex-wrap items-baseline justify-between gap-4">
-                <h1 class="font-serif text-5xl">Contribuições</h1>
-                <button type="button" class="eyebrow text-ink-soft hover:text-moss" @click="router.post('/admin/sair')">Sair</button>
-            </div>
+            <AdminNav current="donations" />
 
             <dl class="mt-10 grid gap-8 border-y border-ink py-8 sm:grid-cols-3">
                 <div>

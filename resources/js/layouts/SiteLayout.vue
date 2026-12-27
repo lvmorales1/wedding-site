@@ -9,9 +9,10 @@ const wedding = usePage().props.wedding;
         <div class="bg-moss text-paper">
             <header class="mx-auto flex max-w-6xl items-baseline justify-between px-6 py-8 md:px-10">
                 <Link href="/" class="font-serif text-2xl whitespace-nowrap italic">{{ wedding.couple }}</Link>
-                <nav class="eyebrow flex gap-6 text-paper/70">
-                    <Link href="/" class="hidden hover:text-paper sm:inline">O casamento</Link>
-                    <a href="/#presentes" class="hover:text-paper">Presentes</a>
+                <nav class="eyebrow hidden gap-6 text-paper/70 sm:flex">
+                    <Link href="/" class="hover:text-paper">O casamento</Link>
+                    <Link href="/presentes" class="hover:text-paper">Presentes</Link>
+                    <Link href="/dress-code" class="hover:text-paper">Dress code</Link>
                 </nav>
             </header>
         </div>

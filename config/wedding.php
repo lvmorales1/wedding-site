@@ -11,5 +11,14 @@ return [
     'schedule' => [
         ['time' => '12h30', 'label' => 'Chegada'],
         ['time' => '13h30', 'label' => 'Buffet'],
+        ['time' => '17h30', 'label' => 'Fim do buffet'],
+    ],
+    'menu' => [
+        ['time' => 'A partir das 13h30', 'title' => 'Entradas', 'items' => ['Barquinha de salpicão de frango', 'Batata recheada com bacon e cheddar', 'Canapés de tomate seco']],
+        ['time' => 'Em seguida', 'title' => 'Prato principal', 'items' => ['Rondelli quatro queijos', 'Penne', 'Filé de frango ao molho de maracujá']],
+        ['time' => 'Em seguida', 'title' => 'Acompanhamentos', 'items' => ['Arroz branco', 'Molho italiano', 'Molho branco', 'Queijo parmesão']],
+        ['time' => 'Em seguida', 'title' => 'Saladas', 'items' => ['Salada colorida', 'Salada de folhas', 'Salada de vinagrete', 'Salada verão']],
+        ['time' => 'Das 13h30 às 17h30', 'title' => 'Bebidas', 'items' => ['Suco natural de frutas da época (dois sabores)', 'Refrigerante normal e zero', 'Água mineral']],
+        ['time' => 'No final', 'title' => 'Sobremesa', 'items' => ['Bolo com sorvete']],
     ],
 ];

@@ -41,7 +41,7 @@ const isPending = ['pending', 'in_process'].includes(props.status);
             </template>
 
             <Link
-                :href="goalId && status !== 'approved' && !isPending ? `/presentes/${goalId}` : '/#presentes'"
+                :href="goalId && status !== 'approved' && !isPending ? `/presentes/${goalId}` : '/presentes'"
                 class="eyebrow mt-12 inline-block border-b border-ink pb-1 hover:border-moss hover:text-moss"
             >
                 {{ goalId && status !== 'approved' && !isPending ? 'Tentar de novo' : 'Voltar aos presentes' }}

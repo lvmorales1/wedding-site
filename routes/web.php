@@ -6,7 +6,9 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MercadoPagoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', HomeController::class)->name('home');
+Route::get('/', [HomeController::class, 'wedding'])->name('home');
+Route::get('/presentes', [HomeController::class, 'gifts'])->name('gifts');
+Route::get('/dress-code', [HomeController::class, 'dressCode'])->name('dress-code');
 Route::get('/presentes/{goal}', [GiftController::class, 'show'])->name('gifts.show');
 Route::post('/presentes/{goal}/pix', [GiftController::class, 'storePix'])->middleware('throttle:10,1')->name('gifts.pix');
 Route::get('/contribuicoes/{donation}/pix', [GiftController::class, 'pix'])->middleware('signed')->name('donations.pix');
@@ -22,5 +24,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('admin')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('index');
         Route::post('/contribuicoes/{donation}/confirmar', [AdminController::class, 'confirm'])->name('donations.confirm');
+        Route::get('/presentes', [AdminController::class, 'goals'])->name('goals.index');
+        Route::post('/presentes', [AdminController::class, 'storeGoal'])->name('goals.store');
+        Route::put('/presentes/{goal}', [AdminController::class, 'updateGoal'])->name('goals.update');
+        Route::delete('/presentes/{goal}', [AdminController::class, 'destroyGoal'])->name('goals.destroy');
     });
 });

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SaveGoalRequest;
 use App\Models\Donation;
+use App\Models\Goal;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -66,6 +68,52 @@ class AdminController extends Controller
         abort_unless($donation->payment_method === 'pix', 403);
 
         $donation->update(['paid_at' => $donation->paid_at ? null : now()]);
+
+        return back();
+    }
+
+    public function goals(): Response
+    {
+        $goals = Goal::query()
+            ->withSum(['donations as raised_cents' => fn ($query) => $query->paid()], 'amount_cents')
+            ->withCount('donations')
+            ->orderBy('position')
+            ->get();
+
+        return Inertia::render('admin/Goals', [
+            'goals' => $goals->map(fn (Goal $goal) => [
+                'id' => $goal->id,
+                'title' => $goal->title,
+                'description' => $goal->description,
+                'target_cents' => $goal->target_cents,
+                'position' => $goal->position,
+                'raised_cents' => (int) $goal->raised_cents,
+                'donations_count' => $goal->donations_count,
+            ]),
+        ]);
+    }
+
+    public function storeGoal(SaveGoalRequest $request): RedirectResponse
+    {
+        Goal::create($request->validated());
+
+        return back();
+    }
+
+    public function updateGoal(SaveGoalRequest $request, Goal $goal): RedirectResponse
+    {
+        $goal->update($request->validated());
+
+        return back();
+    }
+
+    public function destroyGoal(Goal $goal): RedirectResponse
+    {
+        if ($goal->donations()->exists()) {
+            return back()->withErrors(['goal' => 'Esse presente já tem contribuições e não pode ser apagado.']);
+        }
+
+        $goal->delete();
 
         return back();
     }

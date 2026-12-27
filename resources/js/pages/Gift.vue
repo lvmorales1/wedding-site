@@ -37,7 +37,7 @@ const submit = (method) => form.post(`/presentes/${props.goal.id}/${method}`);
     <SiteLayout>
         <section class="mx-auto grid max-w-6xl gap-16 px-6 pt-20 md:grid-cols-12 md:px-10 md:pt-28 pb-32">
             <div class="md:col-span-5">
-                <Link href="/#presentes" class="eyebrow text-ink-soft hover:text-moss">Voltar aos presentes</Link>
+                <Link href="/presentes" class="eyebrow text-ink-soft hover:text-moss">Voltar aos presentes</Link>
                 <h1 class="mt-6 font-serif text-5xl leading-tight md:text-6xl">{{ goal.title }}</h1>
                 <p v-if="goal.description" class="mt-4 text-lg text-ink-soft">{{ goal.description }}</p>
                 <GoalProgress :goal="goal" class="mt-10" />
