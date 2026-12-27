@@ -26,18 +26,18 @@ watch(() => props.tab, (next, previous) => {
     direction.value = tabIndex(next) > tabIndex(previous) ? 1 : -1;
 });
 
-const tabLinks = {};
+const tabLabels = {};
 const underline = ref({ left: 0, width: 0 });
 const underlineAnimates = ref(false);
 const moveUnderline = () => {
-    const link = tabLinks[props.tab];
-    underline.value = { left: link.offsetLeft, width: link.offsetWidth };
+    const label = tabLabels[props.tab];
+    underline.value = { left: label.offsetLeft, width: label.offsetWidth };
 };
 const linksObserver = new ResizeObserver(moveUnderline);
 
 onMounted(() => {
     moveUnderline();
-    Object.values(tabLinks).forEach((link) => linksObserver.observe(link));
+    Object.values(tabLabels).forEach((label) => linksObserver.observe(label));
     requestAnimationFrame(() => {
         underlineAnimates.value = true;
     });
@@ -79,18 +79,17 @@ const [firstName, secondName] = wedding.couple.split('&').map((name) => name.tri
                 </aside>
             </section>
 
-            <nav class="relative mx-auto flex max-w-6xl gap-8 overflow-x-auto px-6 md:gap-12 md:px-10">
+            <nav class="relative mx-auto flex max-w-6xl justify-between px-6 md:justify-start md:gap-12 md:px-10">
                 <Link
                     v-for="item in tabs"
                     :key="item.key"
-                    :ref="(link) => { if (link) tabLinks[item.key] = link.$el; }"
                     :href="item.href"
                     preserve-scroll
                     preserve-state
-                    class="eyebrow shrink-0 pb-[1.125rem] transition-colors duration-300"
+                    class="eyebrow pb-[1.125rem] whitespace-nowrap transition-colors duration-300 max-md:tracking-[0.1em]"
                     :class="item.key === tab ? 'text-paper' : 'text-paper/60 hover:text-paper'"
                     :aria-current="item.key === tab ? 'page' : undefined"
-                >{{ item.label }}</Link>
+                ><span :ref="(label) => { if (label) tabLabels[item.key] = label; }">{{ item.label }}</span></Link>
                 <span
                     aria-hidden="true"
                     class="absolute bottom-0 left-0 h-0.5 bg-paper"
@@ -100,8 +99,8 @@ const [firstName, secondName] = wedding.couple.split('&').map((name) => name.tri
             </nav>
         </div>
 
-        <div class="overflow-x-clip" :style="{ '--tab-shift': `${direction * 2}rem` }">
-            <Transition name="tab" mode="out-in">
+        <div class="relative overflow-x-clip" :style="{ '--tab-shift': `${direction * 1.5}rem` }">
+            <Transition name="tab">
                 <div :key="tab" :class="tab === 'gifts' ? 'pb-0' : 'py-20 md:py-24'">
                     <WeddingTab v-if="tab === 'wedding'" :calendar="calendar" />
                     <GiftsTab v-else-if="tab === 'gifts'" :goals="goals" :wall="wall" />
