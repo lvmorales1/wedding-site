@@ -38,7 +38,20 @@ class MercadoPagoTest extends TestCase
         Http::assertSent(fn (Request $request) => $request->hasHeader('Authorization', 'Bearer TEST-token')
             && $request['items'][0]['title'] === 'Presente: Pizza de domingo'
             && $request['items'][0]['unit_price'] === 120.5
-            && $request['external_reference'] === (string) $donation->id);
+            && $request['external_reference'] === (string) $donation->id
+            && ! isset($request['auto_return'], $request['notification_url']));
+    }
+
+    public function test_checkout_asks_for_auto_return_and_notifications_on_a_public_https_url(): void
+    {
+        config(['app.url' => 'https://alanaelucas.com.br']);
+        Http::fake(['api.mercadopago.com/*' => Http::response(['init_point' => 'https://www.mercadopago.com.br/checkout'])]);
+        $goal = Goal::factory()->create();
+
+        $this->post("/presentes/{$goal->id}/cartao", ['donor_name' => 'Tio João', 'amount_cents' => 5000], ['X-Inertia' => 'true']);
+
+        Http::assertSent(fn (Request $request) => $request['auto_return'] === 'approved'
+            && str_ends_with($request['notification_url'], '/webhooks/mercado-pago'));
     }
 
     public function test_checkout_goes_back_with_an_error_when_mercado_pago_fails(): void

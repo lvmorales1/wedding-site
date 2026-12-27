@@ -6,26 +6,24 @@
     --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
     --font-sans: 'Karla', ui-sans-serif, system-ui, sans-serif;
 
-    --color-paper: #f4eee2;
-    --color-paper-deep: #ebe2d0;
-    --color-bark: #3b2a1e;
-    --color-bark-soft: #6a5443;
-    --color-clay: #8a5a3c;
-    --color-olive: #5f6436;
-    --color-olive-light: #8b8f5c;
-    --color-line: #cfc2a8;
+    --color-paper: #ffffff;
+    --color-ink: #340000;
+    --color-ink-soft: color-mix(in srgb, #340000 68%, #ffffff);
+    --color-wine: #530000;
+    --color-moss: #233101;
+    --color-line: color-mix(in srgb, #340000 14%, #ffffff);
 }
 
 @layer base {
     html {
         background: var(--color-paper);
-        color: var(--color-bark);
+        color: var(--color-ink);
         font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
     }
 
     ::selection {
-        background: var(--color-olive);
+        background: var(--color-moss);
         color: var(--color-paper);
     }
 }

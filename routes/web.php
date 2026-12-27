@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\GiftController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MercadoPagoController;
@@ -12,3 +13,14 @@ Route::get('/contribuicoes/{donation}/pix', [GiftController::class, 'pix'])->mid
 Route::post('/presentes/{goal}/cartao', [MercadoPagoController::class, 'checkout'])->middleware('throttle:10,1')->name('mercadopago.checkout');
 Route::get('/presentes/cartao/retorno', [MercadoPagoController::class, 'return'])->name('mercadopago.return');
 Route::post('/webhooks/mercado-pago', [MercadoPagoController::class, 'webhook'])->name('mercadopago.webhook');
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/entrar', [AdminController::class, 'login'])->name('login');
+    Route::post('/entrar', [AdminController::class, 'authenticate'])->middleware('throttle:5,1');
+    Route::post('/sair', [AdminController::class, 'logout'])->name('logout');
+
+    Route::middleware('admin')->group(function () {
+        Route::get('/', [AdminController::class, 'index'])->name('index');
+        Route::post('/contribuicoes/{donation}/confirmar', [AdminController::class, 'confirm'])->name('donations.confirm');
+    });
+});

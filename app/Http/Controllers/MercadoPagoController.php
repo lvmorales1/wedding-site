@@ -19,6 +19,8 @@ class MercadoPagoController extends Controller
     {
         $donation = $goal->donations()->create([...$request->validated(), 'payment_method' => 'card']);
 
+        $isPublic = Str::startsWith(config('app.url'), 'https://');
+
         $preference = $this->api()->post('checkout/preferences', array_filter([
             'items' => [[
                 'id' => (string) $goal->id,
@@ -35,8 +37,8 @@ class MercadoPagoController extends Controller
                 'pending' => route('mercadopago.return'),
                 'failure' => route('mercadopago.return'),
             ],
-            'auto_return' => 'approved',
-            'notification_url' => Str::startsWith(config('app.url'), 'https://') ? route('mercadopago.webhook') : null,
+            'auto_return' => $isPublic ? 'approved' : null,
+            'notification_url' => $isPublic ? route('mercadopago.webhook') : null,
         ]));
 
         if ($preference->failed()) {

@@ -16,33 +16,33 @@ const isPending = ['pending', 'in_process'].includes(props.status);
     <Head title="Presente" />
 
     <SiteLayout>
-        <section class="mx-auto max-w-3xl px-6 pt-24 md:px-10 md:pt-36">
+        <section class="mx-auto max-w-3xl px-6 pt-24 md:px-10 md:pt-36 pb-32">
             <template v-if="status === 'approved'">
-                <p class="eyebrow text-olive">Pagamento aprovado</p>
+                <p class="eyebrow text-moss">Pagamento aprovado</p>
                 <h1 class="mt-6 font-serif text-5xl leading-tight md:text-7xl">
-                    Recebemos<span v-if="firstName">, <span class="italic text-clay">{{ firstName }}</span></span>.
+                    Recebemos<span v-if="firstName">, <span class="italic text-wine">{{ firstName }}</span></span>.
                 </h1>
-                <p class="mt-6 text-lg text-bark-soft">Muito obrigado pelo carinho. Já está contando lá na meta.</p>
+                <p class="mt-6 text-lg text-ink-soft">Muito obrigado pelo carinho. Já está contando lá na meta.</p>
             </template>
 
             <template v-else-if="isPending">
-                <p class="eyebrow text-olive">Pagamento em análise</p>
+                <p class="eyebrow text-moss">Pagamento em análise</p>
                 <h1 class="mt-6 font-serif text-5xl leading-tight md:text-7xl">Quase lá.</h1>
-                <p class="mt-6 text-lg text-bark-soft">
+                <p class="mt-6 text-lg text-ink-soft">
                     O Mercado Pago ainda está confirmando o pagamento. Assim que aprovar, ele aparece na meta. Não precisa
                     fazer nada.
                 </p>
             </template>
 
             <template v-else>
-                <p class="eyebrow text-clay">Pagamento não concluído</p>
+                <p class="eyebrow text-wine">Pagamento não concluído</p>
                 <h1 class="mt-6 font-serif text-5xl leading-tight md:text-7xl">Não deu certo dessa vez.</h1>
-                <p class="mt-6 text-lg text-bark-soft">Nada foi cobrado. Você pode tentar de novo ou usar o Pix.</p>
+                <p class="mt-6 text-lg text-ink-soft">Nada foi cobrado. Você pode tentar de novo ou usar o Pix.</p>
             </template>
 
             <Link
                 :href="goalId && status !== 'approved' && !isPending ? `/presentes/${goalId}` : '/#presentes'"
-                class="eyebrow mt-12 inline-block border-b border-bark pb-1 hover:border-olive hover:text-olive"
+                class="eyebrow mt-12 inline-block border-b border-ink pb-1 hover:border-moss hover:text-moss"
             >
                 {{ goalId && status !== 'approved' && !isPending ? 'Tentar de novo' : 'Voltar aos presentes' }}
             </Link>
