@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@source '../js/**/*.vue';
+
+@theme {
+    --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-sans: 'Karla', ui-sans-serif, system-ui, sans-serif;
+
+    --color-paper: #f4eee2;
+    --color-paper-deep: #ebe2d0;
+    --color-bark: #3b2a1e;
+    --color-bark-soft: #6a5443;
+    --color-clay: #8a5a3c;
+    --color-olive: #5f6436;
+    --color-olive-light: #8b8f5c;
+    --color-line: #cfc2a8;
+}
+
+@layer base {
+    html {
+        background: var(--color-paper);
+        color: var(--color-bark);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+        background: var(--color-olive);
+        color: var(--color-paper);
+    }
+}
+
+@utility eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
