@@ -59,7 +59,7 @@ const avoid = [
 
     <div class="mt-24 bg-moss text-paper">
         <section class="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-12 md:px-10 md:py-20">
-            <h2 class="font-serif text-5xl md:col-span-5">Vai ter piscina.</h2>
+            <h2 class="font-serif text-5xl md:col-span-5">Vai ter piscina!</h2>
             <div class="text-lg text-paper/80 md:col-span-7">
                 <p>Se quiser dar um mergulho, traga roupa de banho, toalha e protetor solar.</p>
             </div>

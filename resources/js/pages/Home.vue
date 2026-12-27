@@ -1,5 +1,6 @@
 <script setup>
 import { Head, Link, usePage } from '@inertiajs/vue3';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import DressCodeTab from '../components/home/DressCodeTab.vue';
 import GiftsTab from '../components/home/GiftsTab.vue';
 import WeddingTab from '../components/home/WeddingTab.vue';
@@ -17,7 +18,32 @@ const tabs = [
     { key: 'gifts', label: 'Presentes', href: '/presentes' },
     { key: 'dress-code', label: 'Dress code', href: '/dress-code' },
 ];
-const currentTab = tabs.find((tab) => tab.key === props.tab);
+const tabIndex = (key) => tabs.findIndex((tab) => tab.key === key);
+const currentTab = computed(() => tabs[tabIndex(props.tab)]);
+const direction = ref(1);
+
+watch(() => props.tab, (next, previous) => {
+    direction.value = tabIndex(next) > tabIndex(previous) ? 1 : -1;
+});
+
+const tabLinks = {};
+const underline = ref({ left: 0, width: 0 });
+const underlineAnimates = ref(false);
+const moveUnderline = () => {
+    const link = tabLinks[props.tab];
+    underline.value = { left: link.offsetLeft, width: link.offsetWidth };
+};
+const linksObserver = new ResizeObserver(moveUnderline);
+
+onMounted(() => {
+    moveUnderline();
+    Object.values(tabLinks).forEach((link) => linksObserver.observe(link));
+    requestAnimationFrame(() => {
+        underlineAnimates.value = true;
+    });
+});
+onBeforeUnmount(() => linksObserver.disconnect());
+watch(() => props.tab, moveUnderline, { flush: 'post' });
 
 const wedding = usePage().props.wedding;
 const date = new Date(wedding.date.replace(' ', 'T'));
@@ -53,23 +79,35 @@ const [firstName, secondName] = wedding.couple.split('&').map((name) => name.tri
                 </aside>
             </section>
 
-            <nav class="mx-auto flex max-w-6xl gap-8 overflow-x-auto px-6 md:gap-12 md:px-10">
+            <nav class="relative mx-auto flex max-w-6xl gap-8 overflow-x-auto px-6 md:gap-12 md:px-10">
                 <Link
                     v-for="item in tabs"
                     :key="item.key"
+                    :ref="(link) => { if (link) tabLinks[item.key] = link.$el; }"
                     :href="item.href"
                     preserve-scroll
-                    class="eyebrow shrink-0 border-b-2 pb-4 transition-colors"
-                    :class="item.key === tab ? 'border-paper text-paper' : 'border-transparent text-paper/60 hover:text-paper'"
+                    preserve-state
+                    class="eyebrow shrink-0 pb-[1.125rem] transition-colors duration-300"
+                    :class="item.key === tab ? 'text-paper' : 'text-paper/60 hover:text-paper'"
                     :aria-current="item.key === tab ? 'page' : undefined"
                 >{{ item.label }}</Link>
+                <span
+                    aria-hidden="true"
+                    class="absolute bottom-0 left-0 h-0.5 bg-paper"
+                    :class="{ 'transition-[transform,width] duration-400 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none': underlineAnimates }"
+                    :style="{ width: `${underline.width}px`, transform: `translateX(${underline.left}px)` }"
+                />
             </nav>
         </div>
 
-        <div :class="tab === 'gifts' ? 'pb-0' : 'py-20 md:py-24'">
-            <WeddingTab v-if="tab === 'wedding'" :calendar="calendar" />
-            <GiftsTab v-else-if="tab === 'gifts'" :goals="goals" :wall="wall" />
-            <DressCodeTab v-else />
+        <div class="overflow-x-clip" :style="{ '--tab-shift': `${direction * 2}rem` }">
+            <Transition name="tab" mode="out-in">
+                <div :key="tab" :class="tab === 'gifts' ? 'pb-0' : 'py-20 md:py-24'">
+                    <WeddingTab v-if="tab === 'wedding'" :calendar="calendar" />
+                    <GiftsTab v-else-if="tab === 'gifts'" :goals="goals" :wall="wall" />
+                    <DressCodeTab v-else />
+                </div>
+            </Transition>
         </div>
     </SiteLayout>
 </template>
