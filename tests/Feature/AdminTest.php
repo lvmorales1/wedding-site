@@ -144,4 +144,18 @@ class AdminTest extends TestCase
         $this->withSession(['is_admin' => true])->post("/admin/contribuicoes/{$donation->id}/mural");
         $this->assertFalse($donation->refresh()->show_on_wall);
     }
+
+    public function test_admin_can_delete_a_donation_and_it_stops_counting(): void
+    {
+        $goal = Goal::factory()->create();
+        $donation = Donation::factory()->for($goal)->create(['payment_method' => 'card', 'amount_cents' => 10000]);
+
+        $this->delete("/admin/contribuicoes/{$donation->id}")->assertRedirect('/admin/entrar');
+        $this->assertModelExists($donation);
+
+        $this->withSession(['is_admin' => true])->delete("/admin/contribuicoes/{$donation->id}")->assertRedirect();
+
+        $this->assertModelMissing($donation);
+        $this->get('/presentes')->assertInertia(fn (Assert $page) => $page->where('goals.0.raised_cents', 0));
+    }
 }

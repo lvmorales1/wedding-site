@@ -23,6 +23,16 @@ const toggle = (donation) => {
     router.post(`/admin/contribuicoes/${donation.id}/confirmar`, {}, { preserveScroll: true });
 };
 
+const destroy = (donation) => {
+    const warning = donation.paid_at && donation.payment_method === 'card'
+        ? '\n\nIsso não devolve o dinheiro: o estorno é feito no painel do Mercado Pago.'
+        : '';
+
+    if (confirm(`Excluir a contribuição de ${donation.donor_name} (${formatCents(donation.amount_cents)})?${warning}`)) {
+        router.delete(`/admin/contribuicoes/${donation.id}`, { preserveScroll: true });
+    }
+};
+
 const toggleWall = (donation) => router.post(`/admin/contribuicoes/${donation.id}/mural`, {}, { preserveScroll: true });
 </script>
 
@@ -88,6 +98,11 @@ const toggleWall = (donation) => router.post(`/admin/contribuicoes/${donation.id
                         <span v-else class="eyebrow" :class="donation.paid_at ? 'text-moss' : 'text-ink-soft'">
                             {{ donation.paid_at ? 'Aprovado' : 'Não concluído' }}
                         </span>
+                        <button
+                            type="button"
+                            class="mt-2 block text-sm text-ink-soft underline underline-offset-4 hover:text-wine md:ml-auto"
+                            @click="destroy(donation)"
+                        >Excluir</button>
                     </div>
                 </li>
             </ul>

@@ -26,6 +26,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('index');
         Route::post('/contribuicoes/{donation}/confirmar', [AdminController::class, 'confirm'])->name('donations.confirm');
         Route::post('/contribuicoes/{donation}/mural', [AdminController::class, 'toggleWall'])->name('donations.wall');
+        Route::delete('/contribuicoes/{donation}', [AdminController::class, 'destroyDonation'])->name('donations.destroy');
         Route::get('/presentes', [AdminController::class, 'goals'])->name('goals.index');
         Route::post('/presentes', [AdminController::class, 'storeGoal'])->name('goals.store');
         Route::put('/presentes/{goal}', [AdminController::class, 'updateGoal'])->name('goals.update');

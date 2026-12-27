@@ -80,6 +80,13 @@ class AdminController extends Controller
         return back();
     }
 
+    public function destroyDonation(Donation $donation): RedirectResponse
+    {
+        $donation->delete();
+
+        return back();
+    }
+
     public function goals(): Response
     {
         $goals = Goal::query()
